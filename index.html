@@ -447,6 +447,15 @@
         .acho-assistant-choice:hover,.acho-assistant-link:hover{border-color:var(--primary);color:var(--primary)}
         .acho-assistant-link{background:var(--primary);color:#fff;border-color:var(--primary)}
         @media(max-width:600px){.acho-assistant-launcher{right:14px;bottom:14px}.acho-assistant-panel{right:10px;bottom:76px;width:calc(100vw - 20px);max-height:calc(100dvh - 92px)}.acho-assistant-messages{max-height:40vh}}
+
+        /* Acceso a farmacias de guardia */
+        .pharmacy-guide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.25rem;padding:1.25rem 1.5rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
+        .pharmacy-guide-icon{width:3.25rem;height:3.25rem;display:grid;place-items:center;border-radius:1rem;background:var(--primary-light);font-size:1.75rem}
+        .pharmacy-guide h3{margin:0 0 .35rem;font-size:1.15rem;color:var(--text-main)}
+        .pharmacy-guide p{margin:0;color:var(--text-muted);line-height:1.5}
+        .pharmacy-guide .btn-main{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+        .pharmacy-source{display:block;margin-top:.7rem;color:var(--text-muted);font-size:.8rem}
+        @media(max-width:600px){.pharmacy-guide{grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:1rem}.pharmacy-guide .btn-main{grid-column:1/-1;width:100%}.pharmacy-guide h3{font-size:1.05rem}}
     </style>
 <style>
 @media (max-width: 768px) {
@@ -489,6 +498,7 @@
             <nav>
                 <ul>
                     <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#farmacias" class="nav-link">Farmacias</a></li>
                     <li><a href="#gastronomia" class="nav-link">Gastronomía</a></li>
                     <li><a href="#fiestas" class="nav-link">Fiestas</a></li>
                     <li><a href="#naturaleza" class="nav-link">Naturaleza</a></li>
@@ -538,6 +548,23 @@
             </div>
         </section>
 
+
+        <!-- FARMACIAS DE GUARDIA -->
+        <section id="farmacias">
+            <div class="section-header">
+                <h2 class="section-title">Farmacias de guardia en Murcia</h2>
+                <p class="section-desc">Consulta turnos y horarios vigentes en el buscador oficial del Colegio de Farmacéuticos.</p>
+            </div>
+            <div class="pharmacy-guide">
+                <div class="pharmacy-guide-icon" aria-hidden="true">💊</div>
+                <div>
+                    <h3>Buscador oficial de farmacias</h3>
+                    <p>Selecciona Murcia y, si lo necesitas, la pedanía o zona. El buscador también permite localizar farmacias cercanas si autorizas la ubicación.</p>
+                    <span class="pharmacy-source">Fuente: Colegio Oficial de Farmacéuticos de la Región de Murcia.</span>
+                </div>
+                <a class="btn-main" href="https://guardias.cofrm.com/" target="_blank" rel="noopener noreferrer">Consultar guardias</a>
+            </div>
+        </section>
         <!-- FIESTAS REGIONALES -->
         <section id="fiestas">
             <div class="section-header">
@@ -710,12 +737,13 @@
         function assistantBubble(text, who = 'bot') { const bubble = document.createElement('div'); bubble.className = 'acho-assistant-bubble ' + who; bubble.textContent = text; assistantMessages.append(bubble); assistantMessages.scrollTop = assistantMessages.scrollHeight; }
         function assistantClearActions() { assistantActions.replaceChildren(); }
         function assistantChoice(label, action) { const button = document.createElement('button'); button.type = 'button'; button.className = 'acho-assistant-choice'; button.textContent = label; button.addEventListener('click', action); assistantActions.append(button); }
-        function assistantLink(label, href) { const link = document.createElement('a'); link.className = 'acho-assistant-link'; link.href = href; link.textContent = label; assistantActions.append(link); }
-        function assistantStart() { assistantMessages.replaceChildren(); assistantClearActions(); assistantBubble('Hola. ¿Qué necesitas hoy?'); assistantChoice('⛽ Gasolineras', assistantGas); assistantChoice('🏖️ Playas', assistantBeaches); assistantChoice('🚌 Autobuses', assistantBuses); }
+        function assistantLink(label, href) { const link = document.createElement('a'); link.className = 'acho-assistant-link'; link.href = href; link.textContent = label; if (href.startsWith('#')) link.addEventListener('click', () => setAssistantOpen(false)); assistantActions.append(link); }
+        function assistantStart() { assistantMessages.replaceChildren(); assistantClearActions(); assistantBubble('Hola. ¿Qué necesitas hoy?'); assistantChoice('⛽ Gasolineras', assistantGas); assistantChoice('🏖️ Playas', assistantBeaches); assistantChoice('🚌 Autobuses', assistantBuses); assistantChoice('💊 Farmacias de guardia', assistantPharmacies); }
         function assistantFinish(reply, label, href) { assistantBubble(reply); assistantClearActions(); assistantLink(label, href); assistantChoice('Preguntar otra cosa', assistantStart); }
         function assistantGas() { assistantBubble('Gasolineras', 'user'); assistantFinish('Abro el radar con estaciones y precios de combustible.', 'Ver gasolineras', 'https://laverdaderahistoria.github.io/Gasolineras/'); }
         function assistantBeaches() { assistantBubble('Playas', 'user'); assistantBubble('¿Qué municipio quieres consultar?'); assistantClearActions(); assistantChoice('Todas las playas', () => assistantFinish('Aquí tienes el mapa y el listado completo.', 'Ver playas', './playas/')); const municipalities = [...new Set((window.PLAYAS_DATA?.items || []).map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); for (const municipality of municipalities) assistantChoice(municipality, () => assistantFinish('Abro las playas de ' + municipality + '.', 'Ver playas de ' + municipality, './playas/?municipio=' + encodeURIComponent(municipality))); }
         function assistantBuses() { assistantBubble('Autobuses', 'user'); assistantBubble('¿Qué servicio quieres consultar?'); assistantClearActions(); assistantChoice('TMP · Murcia y pedanías', () => assistantFinish('Consulta paradas y horarios de TMP aquí.', 'Consultar TMP', './autobuses/?panel=tmp')); assistantChoice('Movibus · interurbano', () => assistantFinish('Consulta los servicios de Movibus aquí.', 'Consultar Movibus', './autobuses/?panel=movibus')); }
+        function assistantPharmacies() { assistantBubble('Farmacias de guardia', 'user'); assistantFinish('La guardia y el horario cambian según el día. Consulta el buscador oficial del Colegio.', 'Consultar guardias en Murcia', '#farmacias'); }
         function setAssistantOpen(open) { assistantPanel.hidden = !open; assistantLauncher.setAttribute('aria-expanded', String(open)); assistantLauncher.textContent = open ? '✕ Cerrar' : '✦ ¿Te ayudo?'; if (open && !assistantMessages.children.length) assistantStart(); if (open) assistantActions.querySelector('button')?.focus(); }
         assistantLauncher.addEventListener('click', () => setAssistantOpen(assistantPanel.hidden));
         document.getElementById('achoAssistantClose').addEventListener('click', () => setAssistantOpen(false));
