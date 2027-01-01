@@ -523,7 +523,24 @@
         .emergency-card .emergency-phone{font-size:1.25rem;letter-spacing:.02em}
         .emergency-note{margin:.85rem 0 0;color:var(--text-muted);font-size:.82rem;line-height:1.45}
         .traffic-panel{overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
-        .traffic-frame{display:block;width:100%;height:520px;border:0;background:var(--bg-surface-alt)}
+        .traffic-frame{display:block;width:100%;height:500px;border:0;background:var(--bg-surface-alt)}
+        .service-embeds{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:1rem}
+        .service-embed{overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.9rem;box-shadow:var(--shadow-sm)}
+        .service-embed summary{display:flex;align-items:center;gap:.75rem;padding:1rem 1.15rem;cursor:pointer;color:var(--text-main);font-weight:800;list-style:none}
+        .service-embed summary::-webkit-details-marker{display:none}
+        .service-embed summary::after{content:'＋';margin-left:auto;color:var(--primary);font-size:1.2rem}
+        .service-embed[open] summary::after{content:'−'}
+        .service-embed iframe{display:block;width:100%;height:min(75vh,720px);min-height:440px;border:0;border-top:1px solid var(--border-color);background:var(--bg-surface)}
+        .service-embed-note{margin:0;padding:.75rem 1rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.82rem;line-height:1.45}
+        .utility-embed{width:100%;margin-top:.45rem;border:1px solid var(--border-color);border-radius:.7rem;overflow:hidden}
+        .utility-embed summary{padding:.65rem .75rem;cursor:pointer;color:var(--primary);font-size:.85rem;font-weight:800}
+        .utility-embed iframe{display:block;width:100%;height:360px;border:0;background:var(--bg-surface)}
+        .camera-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;padding:1rem}
+        .camera-card{overflow:hidden;border:1px solid var(--border-color);border-radius:.7rem;background:var(--bg-surface)}
+        .camera-card img{display:block;width:100%;height:150px;object-fit:cover;background:#edf2f7}
+        .camera-card div{padding:.65rem .75rem}
+        .camera-card strong{display:block;color:var(--text-main);font-size:.9rem}
+        .camera-card span{display:block;margin-top:.2rem;color:var(--text-muted);font-size:.78rem}
         .traffic-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.82rem}
         .traffic-footer .btn-main{padding:.6rem 1rem}
         .traffic-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:.9rem}
@@ -536,11 +553,8 @@
         .utility-card{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1.15rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.95rem;box-shadow:var(--shadow-sm)}
         .utility-card h3{margin:0;color:var(--text-main);font-size:1.03rem}
         .utility-card p{margin:0;color:var(--text-muted);font-size:.87rem;line-height:1.5;flex:1}
-        .utility-card>a,.utility-links a{color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none}
-        .utility-card>a:hover,.utility-links a:hover{text-decoration:underline}
         .utility-links{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
-        @media(max-width:700px){.weather-layout{grid-template-columns:1fr}.weather-panel{max-width:none}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}}
-        @media(max-width:700px){.traffic-frame{height:62vh;min-height:390px}.traffic-shortcuts{grid-template-columns:1fr}.utility-grid{grid-template-columns:1fr}.traffic-footer{align-items:flex-start;flex-direction:column}.traffic-footer .btn-main{width:100%;text-align:center}}
+        @media(max-width:700px){.weather-layout{grid-template-columns:1fr}.weather-panel{max-width:none}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}.traffic-frame{height:62vh;min-height:390px}.traffic-shortcuts{grid-template-columns:1fr}.utility-grid{grid-template-columns:1fr}.traffic-footer{align-items:flex-start;flex-direction:column}.traffic-footer .btn-main{width:100%;text-align:center}.service-embed iframe{height:70vh;min-height:380px}}
     </style></head>
 <body>
 
@@ -592,24 +606,24 @@
             </div>
 
             <div class="services-links-grid">
-                <a href="https://laverdaderahistoria.github.io/Gasolineras/" target="_blank" rel="noopener noreferrer" class="service-link-card">
+                <a href="#gasolineras-inicio" class="service-link-card">
                     <div class="service-icon">⛽</div>
                     <h3>Radar de Gasolineras</h3>
                     <p>Consulta los precios actualizados de carburante en las estaciones de servicio.</p>
-                    <span class="btn-main">Ir a la Web</span>
+                    <span class="btn-main">Ver aquí</span>
                 </a>
 
-                <a href="./autobuses/?panel=tmp" class="service-link-card">
+                <a href="#autobuses-inicio" class="service-link-card">
                     <div class="service-icon">🚌</div>
                     <h3>Líneas de Autobús</h3>
                     <p>Horarios, rutas y monitor de tránsito en la red de autobuses de Murcia.</p>
-                    <span class="btn-main">Ir a la Web</span>
+                    <span class="btn-main">Ver aquí</span>
                 </a>
-                <a href="./playas/" class="service-link-card">
+                <a href="#playas-inicio" class="service-link-card">
                     <div class="service-icon">🏖️</div>
                     <h3>Playas de la Región</h3>
                     <p>Consulta el último estado comunicado y busca playas por municipio.</p>
-                    <span class="btn-main">Ver playas</span>
+                    <span class="btn-main">Ver aquí</span>
                 </a>
                 <a href="#trafico" class="service-link-card">
                     <div class="service-icon">🚦</div>
@@ -617,6 +631,15 @@
                     <p>Consulta incidencias y cámaras para la A-7, MU-30 y accesos a Murcia.</p>
                     <span class="btn-main">Ver tráfico</span>
                 </a>
+            </div>
+        </section>
+
+        <section id="servicios-en-pagina">
+            <div class="section-header"><h2 class="section-title">Servicios dentro de Achoapp</h2><p class="section-desc">Abre cada bloque para consultar la herramienta aquí mismo, sin salir de la portada.</p></div>
+            <div class="service-embeds">
+                <details class="service-embed" id="gasolineras-inicio"><summary>⛽ Radar de gasolineras</summary><iframe src="https://laverdaderahistoria.github.io/Gasolineras/" title="Radar de gasolineras de Achoapp" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="service-embed-note">La aplicación de gasolineras se muestra dentro de Achoapp.</p></details>
+                <details class="service-embed" id="autobuses-inicio"><summary>🚌 Autobuses TMP y Movibus</summary><iframe src="./autobuses/?panel=tmp" title="Horarios y líneas de autobús en Murcia" loading="lazy"></iframe><p class="service-embed-note">Horarios y líneas dentro de la portada. Usa el selector de TMP y Movibus que aparece en el panel.</p></details>
+                <details class="service-embed" id="playas-inicio"><summary>🏖️ Playas de la Región de Murcia</summary><iframe src="./playas/" title="Playas de la Región de Murcia" loading="lazy"></iframe><p class="service-embed-note">Listado agrupado y mapa de playas dentro de la portada.</p></details>
             </div>
         </section>
 
@@ -644,7 +667,7 @@
                     <div class="weather-heading"><span class="weather-icon" id="weatherIcon" aria-hidden="true">🌤️</span><div><h3>Murcia</h3><p id="weatherDate">Consultando AEMET…</p></div></div>
                     <p class="weather-summary" id="weatherSummary">Cargando predicción…</p>
                     <div class="weather-stats"><div class="weather-stat"><strong id="weatherMin">—</strong><span>Mínima</span></div><div class="weather-stat"><strong id="weatherMax">—</strong><span>Máxima</span></div><div class="weather-stat"><strong id="weatherRain">—</strong><span>Lluvia</span></div></div>
-                    <div class="weather-attribution"><span id="weatherUpdated">Fuente: AEMET</span><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/murcia-id30030" target="_blank" rel="noopener noreferrer">AEMET ↗</a></div>
+                    <div class="weather-attribution"><span id="weatherUpdated">Predicción oficial de AEMET</span></div>
                 </aside>
             </div>
         </section>
@@ -667,19 +690,15 @@
         <!-- ESTADO DEL TRÁFICO -->
         <section id="trafico">
             <div class="section-header">
-                <h2 class="section-title">Estado del tráfico y cámaras DGT</h2>
-                <p class="section-desc">Visor oficial de tráfico con incidencias y equipamiento. Busca A-7, MU-30 o A-30 y activa la capa de cámaras para abrir sus imágenes.</p>
+                <h2 class="section-title">Tráfico y cámaras en Murcia</h2>
+                <p class="section-desc">Mapa centrado en Murcia y cámaras de la DGT situadas en el municipio y sus accesos.</p>
             </div>
             <div class="traffic-panel">
-                <iframe class="traffic-frame" src="https://infocar.dgt.es/etraffic/" title="Visor oficial de tráfico y cámaras de la DGT" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                <div class="traffic-footer"><span>Fuente: Dirección General de Tráfico. La disponibilidad del visor depende de sus servidores.</span><a class="btn-main" href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer">Abrir visor oficial DGT ↗</a></div>
+                <iframe class="traffic-frame" src="https://embed.waze.com/iframe?zoom=12&lat=37.9922&lon=-1.1307&pin=1&desc=1" title="Mapa de tráfico en directo centrado en Murcia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="traffic-footer"><span>Tráfico en directo: mapa Waze, centrado en Murcia. Cámaras: Dirección General de Tráfico.</span></div>
+                <div class="camera-grid" id="murciaCameras" aria-live="polite"><p class="emergency-note">Cargando cámaras DGT de Murcia…</p></div>
             </div>
-            <div class="traffic-shortcuts" aria-label="Tramos destacados en el visor DGT">
-                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>A-7</strong><span>Corredor mediterráneo y accesos norte/sur</span><em>Buscar cámaras en DGT ↗</em></a>
-                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>MU-30</strong><span>Circunvalación y conexión con A-7 / A-30</span><em>Buscar cámaras en DGT ↗</em></a>
-                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>A-30</strong><span>Ronda Oeste y accesos a Murcia</span><em>Buscar cámaras en DGT ↗</em></a>
-            </div>
-            <p class="emergency-note">Las tarjetas llevan al visor oficial; no representan una medición propia ni garantizan que haya una cámara en cada punto del tramo.</p>
+            <p class="emergency-note">El mapa muestra el entorno de Murcia. Las imágenes de cámara se actualizan según la disponibilidad del servicio de la DGT.</p>
         </section>
         <!-- MÁS SERVICIOS ÚTILES -->
         <section id="utilidades">
@@ -688,13 +707,13 @@
                 <p class="section-desc">Accesos a fuentes públicas y operadores. Las consultas se actualizan en sus páginas de origen.</p>
             </div>
             <div class="utility-grid">
-                <article class="utility-card"><div class="service-icon">🅿️</div><h3>Parkings disuasorios</h3><p>Ubicaciones, conexiones y condiciones de los aparcamientos municipales. No hay un dato público de plazas libres en directo en esta página.</p><a href="https://aparcamurcia.com/disuasorios-murcia/" target="_blank" rel="noopener noreferrer">Ver disuasorios municipales ↗</a></article>
-                <article class="utility-card"><div class="service-icon">📍</div><h3>Radares y ZBE</h3><p>Consulta los equipos de vigilancia de la DGT y el mapa oficial de zonas de bajas emisiones.</p><div class="utility-links"><a href="https://www.dgt.es/conoce-el-estado-del-trafico/vigilancia-y-control/equipos-y-tramos-de-vigilancia/" target="_blank" rel="noopener noreferrer">Radares y tramos DGT ↗</a><a href="https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/movilidad/zonas_de_bajas_emisiones_en_espana.html" target="_blank" rel="noopener noreferrer">Mapa ZBE · MITECO ↗</a></div></article>
-                <article class="utility-card"><div class="service-icon">⚡</div><h3>Precio de la luz · PVPC</h3><p>Precio horario oficial para consumidores acogidos al PVPC, publicado por Red Eléctrica.</p><a href="https://www.esios.ree.es/es/pvpc" target="_blank" rel="noopener noreferrer">Ver PVPC en ESIOS ↗</a></article>
-                <article class="utility-card"><div class="service-icon">🔥</div><h3>Butano y GLP</h3><p>Precios máximos regulados de determinados envases. Leña y pellets no tienen este mismo precio regulado.</p><a href="https://www.miteco.gob.es/es/energia/hidrocarburos-nuevos-combustibles/glp/precios/gases-licuados-del-petroleo-envasados.html" target="_blank" rel="noopener noreferrer">Consultar precio oficial · MITECO ↗</a></article>
-                <article class="utility-card"><div class="service-icon">♻️</div><h3>Puntos limpios y ecopuntos</h3><p>Localiza los ecopuntos móviles, el ecoparque y los residuos admitidos.</p><a href="https://www.murciaciudadsostenible.es/ecopuntos/" target="_blank" rel="noopener noreferrer">Ver mapa y horarios ↗</a></article>
-                <article class="utility-card"><div class="service-icon">🌿</div><h3>Aire, polen y UV</h3><p>Calidad del aire regional, niveles de polen y predicción de radiación ultravioleta.</p><div class="utility-links"><a href="https://sinqlair.carm.es/calidadaire/" target="_blank" rel="noopener noreferrer">Calidad del aire · CARM ↗</a><a href="https://kefren.cofrm.com/web/app.nsf/cgi?md=aerobiologia&openagent=" target="_blank" rel="noopener noreferrer">Polen · Red Aerobiológica ↗</a><a href="https://www.aemet.es/es/eltiempo/prediccion/radiacionuv?datos=det&w=0" target="_blank" rel="noopener noreferrer">Índice UV · AEMET ↗</a></div></article>
-                <article class="utility-card"><div class="service-icon">🚘</div><h3>ITV y cita previa</h3><p>Consulta centros, horarios y reservas directamente con los operadores de ITV.</p><div class="utility-links"><a href="https://www.itevelesa.com/es/nuestras-estaciones/itv-av-mariano-rojas" target="_blank" rel="noopener noreferrer">ITV Espinardo · Itevelesa ↗</a><a href="https://itevebasa.com/centros-itv/murcia/santomera/" target="_blank" rel="noopener noreferrer">ITV Santomera · Itevebasa ↗</a></div></article>
+                <article class="utility-card"><div class="service-icon">🅿️</div><h3>Parkings disuasorios</h3><p>Busca aparcamientos y accesos en el municipio de Murcia dentro del mapa.</p><details class="utility-embed"><summary>Ver mapa aquí</summary><iframe title="Aparcamientos disuasorios en Murcia" loading="lazy" src="https://maps.google.com/maps?q=aparcamientos%20disuasorios%20Murcia&output=embed"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">📍</div><h3>Radares y ZBE</h3><p>Consulta el mapa de radares y la zona de bajas emisiones de Murcia sin salir de Achoapp.</p><details class="utility-embed"><summary>Ver mapa aquí</summary><iframe title="Radares y zona de bajas emisiones de Murcia" loading="lazy" src="https://maps.google.com/maps?q=ZBE%20Murcia%20radares&output=embed"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">⚡</div><h3>Precio de la luz · PVPC</h3><p>Consulta el gráfico horario de Red Eléctrica dentro de la portada.</p><details class="utility-embed"><summary>Ver PVPC aquí</summary><iframe title="Precio horario PVPC" loading="lazy" src="https://www.esios.ree.es/es/pvpc"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">🔥</div><h3>Butano y GLP</h3><p>Consulta aquí los precios máximos regulados de GLP envasado.</p><details class="utility-embed"><summary>Ver precios aquí</summary><iframe title="Precios oficiales de butano y GLP" loading="lazy" src="https://www.miteco.gob.es/es/energia/hidrocarburos-nuevos-combustibles/glp/precios/gases-licuados-del-petroleo-envasados.html"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">♻️</div><h3>Puntos limpios y ecopuntos</h3><p>Encuentra ecopuntos y puntos de reciclaje del municipio en el mapa.</p><details class="utility-embed"><summary>Ver mapa aquí</summary><iframe title="Puntos limpios y ecopuntos de Murcia" loading="lazy" src="https://maps.google.com/maps?q=ecopuntos%20puntos%20limpios%20Murcia&output=embed"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">🌿</div><h3>Aire, polen y UV</h3><p>Fuentes de Murcia, la Región y AEMET presentadas dentro de Achoapp.</p><details class="utility-embed"><summary>Ver calidad del aire</summary><iframe title="Calidad del aire en la Región de Murcia" loading="lazy" src="https://sinqlair.carm.es/calidadaire/"></iframe></details><details class="utility-embed"><summary>Ver polen y radiación UV</summary><iframe title="Polen y radiación ultravioleta" loading="lazy" src="https://www.aemet.es/es/eltiempo/prediccion/radiacionuv?datos=det&w=0"></iframe></details></article>
+                <article class="utility-card"><div class="service-icon">🚘</div><h3>ITV y cita previa</h3><p>Centros de ITV de Murcia y alrededores mostrados en el mapa.</p><details class="utility-embed"><summary>Ver centros aquí</summary><iframe title="Estaciones ITV en Murcia" loading="lazy" src="https://maps.google.com/maps?q=ITV%20Murcia%20Espinardo%20Santomera&output=embed"></iframe></details></article>
             </div>
         </section>
         <!-- FIESTAS REGIONALES -->
@@ -866,6 +885,40 @@
     </section>
     <script src="./playas/playas-data.js"></script>
     <script>
+        async function loadMurciaCameras() {
+            const container = document.getElementById('murciaCameras');
+            const endpoint = 'https://services1.arcgis.com/nCKYwcSONQTkPA4K/ArcGIS/rest/services/CamarasDGT/FeatureServer/0/query?where=1%3D1&outFields=id,pk,sentido,carretera,provincia,imagen&returnGeometry=true&outSR=4326&f=json';
+            try {
+                const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error('DGT no disponible');
+                const payload = await response.json();
+                const cameras = (payload.features || []).filter(feature => {
+                    const p = feature.attributes || {};
+                    const lon = feature.geometry?.x;
+                    const lat = feature.geometry?.y;
+                    const province = String(p.provincia || '').toLocaleUpperCase('es');
+                    return province.includes('MURCIA') && Number.isFinite(lon) && Number.isFinite(lat) && lon >= -1.5 && lon <= -.7 && lat >= 37.7 && lat <= 38.3;
+                });
+                container.replaceChildren();
+                if (!cameras.length) { container.textContent = 'La DGT no devuelve cámaras activas en este entorno en este momento.'; return; }
+                cameras.sort((a, b) => String(a.attributes.carretera || '').localeCompare(String(b.attributes.carretera || ''), 'es'));
+                for (const feature of cameras) {
+                    const attrs = feature.attributes;
+                    const card = document.createElement('article'); card.className = 'camera-card';
+                    const image = document.createElement('img');
+                    image.loading = 'lazy'; image.alt = `Cámara DGT ${attrs.carretera || ''} ${attrs.pk || ''}`.trim();
+                    image.src = String(attrs.imagen || `https://etraffic.dgt.es/camarasEtraffic/${attrs.id}.jpg`).replace(/^http:/, 'https:');
+                    image.onerror = () => { image.alt = 'Imagen temporalmente no disponible'; image.removeAttribute('src'); };
+                    const info = document.createElement('div');
+                    const title = document.createElement('strong'); title.textContent = `${attrs.carretera || 'Carretera'}${attrs.pk ? ` · PK ${attrs.pk}` : ''}`;
+                    const direction = document.createElement('span'); direction.textContent = attrs.sentido ? `Sentido ${attrs.sentido}` : 'Cámara de tráfico DGT';
+                    info.append(title, direction); card.append(image, info); container.append(card);
+                }
+            } catch {
+                container.textContent = 'No se pudieron cargar ahora las cámaras DGT. El mapa de tráfico de Murcia permanece disponible arriba.';
+            }
+        }
+
         async function loadAemetWeather() {
             const date = document.getElementById('weatherDate');
             const summary = document.getElementById('weatherSummary');
@@ -936,6 +989,7 @@
                 status.textContent = 'El directorio todavía no se ha descargado. Ejecuta “Actualizar datos” en GitHub Actions.';
             }
         }
+        loadMurciaCameras();
         loadAemetWeather();
         loadPharmacies();
     </script>
@@ -949,12 +1003,12 @@
         function assistantBubble(text, who = 'bot') { const bubble = document.createElement('div'); bubble.className = 'acho-assistant-bubble ' + who; bubble.textContent = text; assistantMessages.append(bubble); assistantMessages.scrollTop = assistantMessages.scrollHeight; }
         function assistantClearActions() { assistantActions.replaceChildren(); }
         function assistantChoice(label, action) { const button = document.createElement('button'); button.type = 'button'; button.className = 'acho-assistant-choice'; button.textContent = label; button.addEventListener('click', action); assistantActions.append(button); }
-        function assistantLink(label, href) { const link = document.createElement('a'); link.className = 'acho-assistant-link'; link.href = href; link.textContent = label; if (href.startsWith('#')) link.addEventListener('click', () => setAssistantOpen(false)); assistantActions.append(link); }
+        function assistantLink(label, href) { const link = document.createElement('a'); link.className = 'acho-assistant-link'; link.href = href; link.textContent = label; if (href.startsWith('#')) link.addEventListener('click', () => { const destination = document.querySelector(href); if (destination instanceof HTMLDetailsElement) destination.open = true; setAssistantOpen(false); }); assistantActions.append(link); }
         function assistantStart() { assistantMessages.replaceChildren(); assistantClearActions(); assistantBubble('Hola. ¿Qué necesitas hoy?'); assistantChoice('⛽ Gasolineras', assistantGas); assistantChoice('🏖️ Playas', assistantBeaches); assistantChoice('🚌 Autobuses', assistantBuses); assistantChoice('💊 Farmacias de guardia', assistantPharmacies); }
         function assistantFinish(reply, label, href) { assistantBubble(reply); assistantClearActions(); assistantLink(label, href); assistantChoice('Preguntar otra cosa', assistantStart); }
-        function assistantGas() { assistantBubble('Gasolineras', 'user'); assistantFinish('Abro el radar con estaciones y precios de combustible.', 'Ver gasolineras', 'https://laverdaderahistoria.github.io/Gasolineras/'); }
-        function assistantBeaches() { assistantBubble('Playas', 'user'); assistantBubble('¿Qué municipio quieres consultar?'); assistantClearActions(); assistantChoice('Todas las playas', () => assistantFinish('Aquí tienes el mapa y el listado completo.', 'Ver playas', './playas/')); const municipalities = [...new Set((window.PLAYAS_DATA?.items || []).map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); for (const municipality of municipalities) assistantChoice(municipality, () => assistantFinish('Abro las playas de ' + municipality + '.', 'Ver playas de ' + municipality, './playas/?municipio=' + encodeURIComponent(municipality))); }
-        function assistantBuses() { assistantBubble('Autobuses', 'user'); assistantBubble('¿Qué servicio quieres consultar?'); assistantClearActions(); assistantChoice('TMP · Murcia y pedanías', () => assistantFinish('Consulta paradas y horarios de TMP aquí.', 'Consultar TMP', './autobuses/?panel=tmp')); assistantChoice('Movibus · interurbano', () => assistantFinish('Consulta los servicios de Movibus aquí.', 'Consultar Movibus', './autobuses/?panel=movibus')); }
+        function assistantGas() { assistantBubble('Gasolineras', 'user'); assistantFinish('Abro el radar de gasolineras dentro de Achoapp.', 'Ver gasolineras aquí', '#gasolineras-inicio'); }
+        function assistantBeaches() { assistantBubble('Playas', 'user'); assistantBubble('¿Qué municipio quieres consultar?'); assistantClearActions(); assistantChoice('Todas las playas', () => assistantFinish('Aquí tienes el mapa y el listado completo dentro de Achoapp.', 'Ver playas aquí', '#playas-inicio')); const municipalities = [...new Set((window.PLAYAS_DATA?.items || []).map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); for (const municipality of municipalities) assistantChoice(municipality, () => assistantFinish('Abro las playas de ' + municipality + ' dentro de Achoapp.', 'Ver playas aquí', '#playas-inicio')); }
+        function assistantBuses() { assistantBubble('Autobuses', 'user'); assistantBubble('¿Qué servicio quieres consultar?'); assistantClearActions(); assistantChoice('TMP · Murcia y pedanías', () => assistantFinish('Consulta paradas y horarios de TMP aquí.', 'Consultar TMP aquí', '#autobuses-inicio')); assistantChoice('Movibus · interurbano', () => assistantFinish('Consulta los servicios de Movibus aquí.', 'Consultar Movibus aquí', '#autobuses-inicio')); }
         function assistantPharmacies() { assistantBubble('Farmacias de guardia', 'user'); assistantFinish('Busca farmacias por municipio, pedanía o nombre dentro de Achoapp. Para confirmar el turno de guardia de hoy, revisa la fuente oficial.', 'Ver farmacias en Achoapp', '#farmacias'); }
         function setAssistantOpen(open) { assistantPanel.hidden = !open; assistantLauncher.setAttribute('aria-expanded', String(open)); assistantLauncher.textContent = open ? '✕ Cerrar' : '✦ ¿Te ayudo?'; if (open && !assistantMessages.children.length) assistantStart(); if (open) assistantActions.querySelector('button')?.focus(); }
         assistantLauncher.addEventListener('click', () => setAssistantOpen(assistantPanel.hidden));
@@ -973,6 +1027,7 @@
                 ? 'En Safari, pulsa Compartir y luego “Añadir a pantalla de inicio”.'
                 : 'Abre el menú del navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.');
         });
+        document.addEventListener('click', event => { const link = event.target.closest('a[href^="#"]'); if (!link) return; const destination = document.getElementById(decodeURIComponent(link.hash.slice(1))); if (destination instanceof HTMLDetailsElement) destination.open = true; });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !assistantPanel.hidden) { setAssistantOpen(false); assistantLauncher.focus(); } });
         if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     </script>
