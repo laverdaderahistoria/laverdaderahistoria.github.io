@@ -505,7 +505,25 @@
         .emergency-card p{margin:0;color:var(--text-muted);font-size:.85rem;line-height:1.45}
         .emergency-card .emergency-phone{font-size:1.25rem;letter-spacing:.02em}
         .emergency-note{margin:.85rem 0 0;color:var(--text-muted);font-size:.82rem;line-height:1.45}
+        .traffic-panel{overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
+        .traffic-frame{display:block;width:100%;height:520px;border:0;background:var(--bg-surface-alt)}
+        .traffic-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.82rem}
+        .traffic-footer .btn-main{padding:.6rem 1rem}
+        .traffic-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:.9rem}
+        .traffic-shortcuts a{display:flex;flex-direction:column;align-items:flex-start;gap:.32rem;padding:1rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.85rem;color:var(--text-main);text-decoration:none;box-shadow:var(--shadow-sm)}
+        .traffic-shortcuts a:hover{border-color:var(--primary);transform:translateY(-2px)}
+        .traffic-shortcuts strong{font-size:1.15rem;color:var(--primary)}
+        .traffic-shortcuts span{color:var(--text-muted);font-size:.86rem}
+        .traffic-shortcuts em{margin-top:.25rem;color:var(--primary);font-size:.82rem;font-style:normal;font-weight:700}
+        .utility-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
+        .utility-card{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1.15rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.95rem;box-shadow:var(--shadow-sm)}
+        .utility-card h3{margin:0;color:var(--text-main);font-size:1.03rem}
+        .utility-card p{margin:0;color:var(--text-muted);font-size:.87rem;line-height:1.5;flex:1}
+        .utility-card>a,.utility-links a{color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none}
+        .utility-card>a:hover,.utility-links a:hover{text-decoration:underline}
+        .utility-links{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
         @media(max-width:600px){.weather-frame{height:470px}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}}
+        @media(max-width:700px){.traffic-frame{height:62vh;min-height:390px}.traffic-shortcuts{grid-template-columns:1fr}.utility-grid{grid-template-columns:1fr}.traffic-footer{align-items:flex-start;flex-direction:column}.traffic-footer .btn-main{width:100%;text-align:center}}
     </style></head>
 <body>
 
@@ -528,6 +546,8 @@
                     <li><a href="#farmacias" class="nav-link">Farmacias</a></li>
                     <li><a href="#tiempo" class="nav-link">Tiempo</a></li>
                     <li><a href="#emergencias" class="nav-link">Emergencias</a></li>
+                    <li><a href="#trafico" class="nav-link">Tráfico</a></li>
+                    <li><a href="#utilidades" class="nav-link">Más servicios</a></li>
                     <li><a href="#gastronomia" class="nav-link">Gastronomía</a></li>
                     <li><a href="#fiestas" class="nav-link">Fiestas</a></li>
                     <li><a href="#naturaleza" class="nav-link">Naturaleza</a></li>
@@ -573,6 +593,12 @@
                     <h3>Playas de la Región</h3>
                     <p>Consulta el último estado comunicado y busca playas por municipio.</p>
                     <span class="btn-main">Ver playas</span>
+                </a>
+                <a href="#trafico" class="service-link-card">
+                    <div class="service-icon">🚦</div>
+                    <h3>Tráfico y cámaras DGT</h3>
+                    <p>Consulta incidencias y cámaras para la A-7, MU-30 y accesos a Murcia.</p>
+                    <span class="btn-main">Ver tráfico</span>
                 </a>
             </div>
         </section>
@@ -620,6 +646,39 @@
                 <article class="emergency-card"><h3>🆘 Emergencias Región de Murcia</h3><a class="emergency-phone" href="tel:112">112</a><p>Centro coordinador regional y recursos de Protección Civil.</p><a href="https://www.112rmurcia.es/" target="_blank" rel="noopener noreferrer">Portal oficial 112 Región de Murcia ↗</a></article>
             </div>
             <p class="emergency-note">Llama al 112 ante una emergencia urgente. El 080 y el 092 corresponden a servicios municipales de Murcia.</p>
+        </section>
+        <!-- ESTADO DEL TRÁFICO -->
+        <section id="trafico">
+            <div class="section-header">
+                <h2 class="section-title">Estado del tráfico y cámaras DGT</h2>
+                <p class="section-desc">Visor oficial de tráfico con incidencias y equipamiento. Busca A-7, MU-30 o A-30 y activa la capa de cámaras para abrir sus imágenes.</p>
+            </div>
+            <div class="traffic-panel">
+                <iframe class="traffic-frame" src="https://infocar.dgt.es/etraffic/" title="Visor oficial de tráfico y cámaras de la DGT" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="traffic-footer"><span>Fuente: Dirección General de Tráfico. La disponibilidad del visor depende de sus servidores.</span><a class="btn-main" href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer">Abrir visor oficial DGT ↗</a></div>
+            </div>
+            <div class="traffic-shortcuts" aria-label="Tramos destacados en el visor DGT">
+                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>A-7</strong><span>Corredor mediterráneo y accesos norte/sur</span><em>Buscar cámaras en DGT ↗</em></a>
+                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>MU-30</strong><span>Circunvalación y conexión con A-7 / A-30</span><em>Buscar cámaras en DGT ↗</em></a>
+                <a href="https://infocar.dgt.es/etraffic/" target="_blank" rel="noopener noreferrer"><strong>A-30</strong><span>Ronda Oeste y accesos a Murcia</span><em>Buscar cámaras en DGT ↗</em></a>
+            </div>
+            <p class="emergency-note">Las tarjetas llevan al visor oficial; no representan una medición propia ni garantizan que haya una cámara en cada punto del tramo.</p>
+        </section>
+        <!-- MÁS SERVICIOS ÚTILES -->
+        <section id="utilidades">
+            <div class="section-header">
+                <h2 class="section-title">Más servicios para el día a día</h2>
+                <p class="section-desc">Accesos a fuentes públicas y operadores. Las consultas se actualizan en sus páginas de origen.</p>
+            </div>
+            <div class="utility-grid">
+                <article class="utility-card"><div class="service-icon">🅿️</div><h3>Parkings disuasorios</h3><p>Ubicaciones, conexiones y condiciones de los aparcamientos municipales. No hay un dato público de plazas libres en directo en esta página.</p><a href="https://aparcamurcia.com/disuasorios-murcia/" target="_blank" rel="noopener noreferrer">Ver disuasorios municipales ↗</a></article>
+                <article class="utility-card"><div class="service-icon">📍</div><h3>Radares y ZBE</h3><p>Consulta los equipos de vigilancia de la DGT y el mapa oficial de zonas de bajas emisiones.</p><div class="utility-links"><a href="https://www.dgt.es/conoce-el-estado-del-trafico/vigilancia-y-control/equipos-y-tramos-de-vigilancia/" target="_blank" rel="noopener noreferrer">Radares y tramos DGT ↗</a><a href="https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/movilidad/zonas_de_bajas_emisiones_en_espana.html" target="_blank" rel="noopener noreferrer">Mapa ZBE · MITECO ↗</a></div></article>
+                <article class="utility-card"><div class="service-icon">⚡</div><h3>Precio de la luz · PVPC</h3><p>Precio horario oficial para consumidores acogidos al PVPC, publicado por Red Eléctrica.</p><a href="https://www.esios.ree.es/es/pvpc" target="_blank" rel="noopener noreferrer">Ver PVPC en ESIOS ↗</a></article>
+                <article class="utility-card"><div class="service-icon">🔥</div><h3>Butano y GLP</h3><p>Precios máximos regulados de determinados envases. Leña y pellets no tienen este mismo precio regulado.</p><a href="https://www.miteco.gob.es/es/energia/hidrocarburos-nuevos-combustibles/glp/precios/gases-licuados-del-petroleo-envasados.html" target="_blank" rel="noopener noreferrer">Consultar precio oficial · MITECO ↗</a></article>
+                <article class="utility-card"><div class="service-icon">♻️</div><h3>Puntos limpios y ecopuntos</h3><p>Localiza los ecopuntos móviles, el ecoparque y los residuos admitidos.</p><a href="https://www.murciaciudadsostenible.es/ecopuntos/" target="_blank" rel="noopener noreferrer">Ver mapa y horarios ↗</a></article>
+                <article class="utility-card"><div class="service-icon">🌿</div><h3>Aire, polen y UV</h3><p>Calidad del aire regional, niveles de polen y predicción de radiación ultravioleta.</p><div class="utility-links"><a href="https://sinqlair.carm.es/calidadaire/" target="_blank" rel="noopener noreferrer">Calidad del aire · CARM ↗</a><a href="https://kefren.cofrm.com/web/app.nsf/cgi?md=aerobiologia&openagent=" target="_blank" rel="noopener noreferrer">Polen · Red Aerobiológica ↗</a><a href="https://www.aemet.es/es/eltiempo/prediccion/radiacionuv?datos=det&w=0" target="_blank" rel="noopener noreferrer">Índice UV · AEMET ↗</a></div></article>
+                <article class="utility-card"><div class="service-icon">🚘</div><h3>ITV y cita previa</h3><p>Consulta centros, horarios y reservas directamente con los operadores de ITV.</p><div class="utility-links"><a href="https://www.itevelesa.com/es/nuestras-estaciones/itv-av-mariano-rojas" target="_blank" rel="noopener noreferrer">ITV Espinardo · Itevelesa ↗</a><a href="https://itevebasa.com/centros-itv/murcia/santomera/" target="_blank" rel="noopener noreferrer">ITV Santomera · Itevebasa ↗</a></div></article>
+            </div>
         </section>
         <!-- FIESTAS REGIONALES -->
         <section id="fiestas">
