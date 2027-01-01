@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Achoapp · Región de Murcia",
+  "short_name": "Achoapp",
+  "description": "Servicios, transporte y planes de la Región de Murcia.",
+  "lang": "es-ES",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

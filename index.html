@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Achoapp - La Guía Definitiva de la Región de Murcia</title>
     <meta name="description" content="Guía interactiva de playas, gastronomía, fiestas y servicios de la Región de Murcia.">
+    <meta name="theme-color" content="#0284c7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Achoapp">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     
     <style>
         /* =========================================
@@ -446,6 +453,9 @@
         .acho-assistant-choice,.acho-assistant-link{border:1px solid var(--border-color);border-radius:999px;padding:.55rem .8rem;background:var(--bg-surface);color:var(--text-main);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;text-decoration:none}
         .acho-assistant-choice:hover,.acho-assistant-link:hover{border-color:var(--primary);color:var(--primary)}
         .acho-assistant-link{background:var(--primary);color:#fff;border-color:var(--primary)}
+        .acho-assistant-extras{display:flex;gap:.45rem;padding:0 1rem .85rem;flex-wrap:wrap}
+        .acho-assistant-extra{border:0;background:transparent;color:var(--primary);font:inherit;font-size:.86rem;font-weight:650;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:.25rem .1rem}
+        .acho-assistant-extra:hover{color:var(--primary-hover)}
         @media(max-width:600px){.acho-assistant-launcher{right:14px;bottom:14px}.acho-assistant-panel{right:10px;bottom:76px;width:calc(100vw - 20px);max-height:calc(100dvh - 92px)}.acho-assistant-messages{max-height:40vh}}
 
         /* Acceso a farmacias de guardia */
@@ -727,6 +737,10 @@
         <div class="acho-assistant-head"><div aria-hidden="true">✦</div><div><strong>Asistente Achoapp</strong><small>Guía rápida · sin registro</small></div><button class="acho-assistant-close" id="achoAssistantClose" type="button" aria-label="Cerrar asistente">Cerrar</button></div>
         <div class="acho-assistant-messages" id="achoAssistantMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
         <div class="acho-assistant-actions" id="achoAssistantActions"></div>
+        <div class="acho-assistant-extras" aria-label="Más opciones">
+            <button class="acho-assistant-extra" id="achoInstallButton" type="button">＋ Añadir a la pantalla de inicio</button>
+            <a class="acho-assistant-extra" href="https://github.com/laverdaderahistoria/laverdaderahistoria.github.io/issues/new?title=Sugerencia%20para%20Achoapp&body=Describe%20tu%20idea%20o%20el%20dato%20que%20quieres%20enviar%3A" target="_blank" rel="noopener noreferrer">Sugerir mejora / enviar un dato</a>
+        </div>
     </section>
     <script src="./playas/playas-data.js"></script>
     <script>
@@ -734,6 +748,8 @@
         const assistantLauncher = document.getElementById('achoAssistantLauncher');
         const assistantMessages = document.getElementById('achoAssistantMessages');
         const assistantActions = document.getElementById('achoAssistantActions');
+        let deferredInstallPrompt = null;
+        window.addEventListener?.('beforeinstallprompt', event => { event.preventDefault(); deferredInstallPrompt = event; });
         function assistantBubble(text, who = 'bot') { const bubble = document.createElement('div'); bubble.className = 'acho-assistant-bubble ' + who; bubble.textContent = text; assistantMessages.append(bubble); assistantMessages.scrollTop = assistantMessages.scrollHeight; }
         function assistantClearActions() { assistantActions.replaceChildren(); }
         function assistantChoice(label, action) { const button = document.createElement('button'); button.type = 'button'; button.className = 'acho-assistant-choice'; button.textContent = label; button.addEventListener('click', action); assistantActions.append(button); }
@@ -747,7 +763,22 @@
         function setAssistantOpen(open) { assistantPanel.hidden = !open; assistantLauncher.setAttribute('aria-expanded', String(open)); assistantLauncher.textContent = open ? '✕ Cerrar' : '✦ ¿Te ayudo?'; if (open && !assistantMessages.children.length) assistantStart(); if (open) assistantActions.querySelector('button')?.focus(); }
         assistantLauncher.addEventListener('click', () => setAssistantOpen(assistantPanel.hidden));
         document.getElementById('achoAssistantClose').addEventListener('click', () => setAssistantOpen(false));
+        document.getElementById('achoInstallButton').addEventListener('click', async () => {
+            assistantBubble('Añadir Achoapp a la pantalla de inicio', 'user');
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                assistantBubble('Listo. Si aceptaste, Achoapp aparecerá como una aplicación en tu dispositivo.');
+                return;
+            }
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            assistantBubble(isIOS
+                ? 'En Safari, pulsa Compartir y luego “Añadir a pantalla de inicio”.'
+                : 'Abre el menú del navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.');
+        });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !assistantPanel.hidden) { setAssistantOpen(false); assistantLauncher.focus(); } });
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     </script>
 </body>
 </html>
