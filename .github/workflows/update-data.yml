@@ -1,0 +1,33 @@
+name: Actualizar datos de playas y autobuses
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+    - cron: "25 3 * * 1"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Descargar lecturas oficiales COPLA
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 * * * *'
+        run: node playas/sync_playas.mjs
+      - name: Descargar paradas oficiales TMP
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '25 3 * * 1'
+        run: node autobuses/sync_stops.mjs
+      - name: Guardar datos nuevos
+        run: |
+          if git diff --quiet -- playas/playas-data.js autobuses/stops.js; then
+            echo "No hay cambios en los datos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playas/playas-data.js autobuses/stops.js
+          git commit -m "Actualizar datos oficiales de playas y autobuses"
+          git push

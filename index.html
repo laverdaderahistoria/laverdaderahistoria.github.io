@@ -429,6 +429,24 @@
                 gap: 0.85rem;
             }
         }
+
+        /* Asistente flotante de Achoapp */
+        .acho-assistant-launcher{position:fixed;right:22px;bottom:20px;z-index:1100;border:0;border-radius:999px;background:var(--primary);color:#fff;padding:.85rem 1.15rem;box-shadow:var(--shadow-lg);font:inherit;font-weight:750;cursor:pointer;transition:transform .18s,background .18s}
+        .acho-assistant-launcher:hover{background:var(--primary-hover);transform:translateY(-2px)}
+        .acho-assistant-launcher:focus-visible,.acho-assistant-choice:focus-visible,.acho-assistant-close:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+        .acho-assistant-panel{position:fixed;right:22px;bottom:84px;z-index:1099;width:min(390px,calc(100vw - 28px));max-height:min(600px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;background:var(--bg-surface);color:var(--text-main);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-lg)}
+        .acho-assistant-panel[hidden]{display:none}
+        .acho-assistant-head{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:var(--bg-surface-alt);border-bottom:1px solid var(--border-color)}
+        .acho-assistant-head strong{display:block}.acho-assistant-head small{color:var(--text-muted)}
+        .acho-assistant-close{margin-left:auto;border:1px solid var(--border-color);border-radius:.5rem;background:var(--bg-surface);color:var(--text-main);padding:.45rem .65rem;font:inherit;cursor:pointer}
+        .acho-assistant-messages{padding:1rem;display:flex;flex-direction:column;gap:.7rem;overflow:auto;min-height:180px;max-height:42vh}
+        .acho-assistant-bubble{max-width:90%;padding:.65rem .8rem;border-radius:.9rem;background:var(--bg-surface-alt);line-height:1.4}
+        .acho-assistant-bubble.user{align-self:flex-end;background:var(--primary-light)}
+        .acho-assistant-actions{padding:.75rem 1rem 1rem;border-top:1px solid var(--border-color);display:flex;flex-wrap:wrap;gap:.5rem}
+        .acho-assistant-choice,.acho-assistant-link{border:1px solid var(--border-color);border-radius:999px;padding:.55rem .8rem;background:var(--bg-surface);color:var(--text-main);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;text-decoration:none}
+        .acho-assistant-choice:hover,.acho-assistant-link:hover{border-color:var(--primary);color:var(--primary)}
+        .acho-assistant-link{background:var(--primary);color:#fff;border-color:var(--primary)}
+        @media(max-width:600px){.acho-assistant-launcher{right:14px;bottom:14px}.acho-assistant-panel{right:10px;bottom:76px;width:calc(100vw - 20px);max-height:calc(100dvh - 92px)}.acho-assistant-messages{max-height:40vh}}
     </style>
 </head>
 <body>
@@ -483,11 +501,17 @@
                     <span class="btn-main">Ir a la Web</span>
                 </a>
 
-                <a href="https://laverdaderahistoria.github.io/Bus/" target="_blank" rel="noopener noreferrer" class="service-link-card">
+                <a href="./autobuses/?panel=tmp" class="service-link-card">
                     <div class="service-icon">🚌</div>
                     <h3>Líneas de Autobús</h3>
                     <p>Horarios, rutas y monitor de tránsito en la red de autobuses de Murcia.</p>
                     <span class="btn-main">Ir a la Web</span>
+                </a>
+                <a href="./playas/" class="service-link-card">
+                    <div class="service-icon">🏖️</div>
+                    <h3>Playas de la Región</h3>
+                    <p>Consulta el último estado comunicado y busca playas por municipio.</p>
+                    <span class="btn-main">Ver playas</span>
                 </a>
             </div>
         </section>
@@ -648,6 +672,32 @@
                 themeToggle.innerHTML = '🌙 Modo Oscuro';
             }
         });
+    </script>
+    <button class="acho-assistant-launcher" id="achoAssistantLauncher" type="button" aria-expanded="false" aria-controls="achoAssistantPanel">✦ ¿Te ayudo?</button>
+    <section class="acho-assistant-panel" id="achoAssistantPanel" aria-label="Asistente de Achoapp" hidden>
+        <div class="acho-assistant-head"><div aria-hidden="true">✦</div><div><strong>Asistente Achoapp</strong><small>Guía rápida · sin registro</small></div><button class="acho-assistant-close" id="achoAssistantClose" type="button" aria-label="Cerrar asistente">Cerrar</button></div>
+        <div class="acho-assistant-messages" id="achoAssistantMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="acho-assistant-actions" id="achoAssistantActions"></div>
+    </section>
+    <script src="./playas/playas-data.js"></script>
+    <script>
+        const assistantPanel = document.getElementById('achoAssistantPanel');
+        const assistantLauncher = document.getElementById('achoAssistantLauncher');
+        const assistantMessages = document.getElementById('achoAssistantMessages');
+        const assistantActions = document.getElementById('achoAssistantActions');
+        function assistantBubble(text, who = 'bot') { const bubble = document.createElement('div'); bubble.className = 'acho-assistant-bubble ' + who; bubble.textContent = text; assistantMessages.append(bubble); assistantMessages.scrollTop = assistantMessages.scrollHeight; }
+        function assistantClearActions() { assistantActions.replaceChildren(); }
+        function assistantChoice(label, action) { const button = document.createElement('button'); button.type = 'button'; button.className = 'acho-assistant-choice'; button.textContent = label; button.addEventListener('click', action); assistantActions.append(button); }
+        function assistantLink(label, href) { const link = document.createElement('a'); link.className = 'acho-assistant-link'; link.href = href; link.textContent = label; assistantActions.append(link); }
+        function assistantStart() { assistantMessages.replaceChildren(); assistantClearActions(); assistantBubble('Hola. ¿Qué necesitas hoy?'); assistantChoice('⛽ Gasolineras', assistantGas); assistantChoice('🏖️ Playas', assistantBeaches); assistantChoice('🚌 Autobuses', assistantBuses); }
+        function assistantFinish(reply, label, href) { assistantBubble(reply); assistantClearActions(); assistantLink(label, href); assistantChoice('Preguntar otra cosa', assistantStart); }
+        function assistantGas() { assistantBubble('Gasolineras', 'user'); assistantFinish('Abro el radar con estaciones y precios de combustible.', 'Ver gasolineras', 'https://laverdaderahistoria.github.io/Gasolineras/'); }
+        function assistantBeaches() { assistantBubble('Playas', 'user'); assistantBubble('¿Qué municipio quieres consultar?'); assistantClearActions(); assistantChoice('Todas las playas', () => assistantFinish('Aquí tienes el mapa y el listado completo.', 'Ver playas', './playas/')); const municipalities = [...new Set((window.PLAYAS_DATA?.items || []).map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); for (const municipality of municipalities) assistantChoice(municipality, () => assistantFinish('Abro las playas de ' + municipality + '.', 'Ver playas de ' + municipality, './playas/?municipio=' + encodeURIComponent(municipality))); }
+        function assistantBuses() { assistantBubble('Autobuses', 'user'); assistantBubble('¿Qué servicio quieres consultar?'); assistantClearActions(); assistantChoice('TMP · Murcia y pedanías', () => assistantFinish('Consulta paradas y horarios de TMP aquí.', 'Consultar TMP', './autobuses/?panel=tmp')); assistantChoice('Movibus · interurbano', () => assistantFinish('Consulta los servicios de Movibus aquí.', 'Consultar Movibus', './autobuses/?panel=movibus')); }
+        function setAssistantOpen(open) { assistantPanel.hidden = !open; assistantLauncher.setAttribute('aria-expanded', String(open)); assistantLauncher.textContent = open ? '✕ Cerrar' : '✦ ¿Te ayudo?'; if (open && !assistantMessages.children.length) assistantStart(); if (open) assistantActions.querySelector('button')?.focus(); }
+        assistantLauncher.addEventListener('click', () => setAssistantOpen(assistantPanel.hidden));
+        document.getElementById('achoAssistantClose').addEventListener('click', () => setAssistantOpen(false));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && !assistantPanel.hidden) { setAssistantOpen(false); assistantLauncher.focus(); } });
     </script>
 </body>
 </html>
