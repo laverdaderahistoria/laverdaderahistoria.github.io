@@ -1,14 +1,17 @@
-name: Actualizar datos de playas y autobuses
+name: Actualizar datos oficiales de Achoapp
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
     - cron: "25 3 * * 1"
+    - cron: "35 */3 * * *"
 permissions:
   contents: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    env:
+      AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,14 +23,20 @@ jobs:
       - name: Descargar paradas oficiales TMP
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '25 3 * * 1'
         run: node autobuses/sync_stops.mjs
+      - name: Actualizar farmacias y guardias desde COFRM
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '35 */3 * * *'
+        run: node farmacias/sync_farmacias.mjs
+      - name: Actualizar predicción oficial de AEMET
+        if: env.AEMET_API_KEY != '' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '35 */3 * * *')
+        run: node weather/sync_aemet.mjs
       - name: Guardar datos nuevos
         run: |
-          if git diff --quiet -- playas/playas-data.js autobuses/stops.js; then
+          if git diff --quiet -- playas/playas-data.js autobuses/stops.js farmacias/farmacias.json weather/aemet-weather.json; then
             echo "No hay cambios en los datos."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add playas/playas-data.js autobuses/stops.js
-          git commit -m "Actualizar datos oficiales de playas y autobuses"
+          git add playas/playas-data.js autobuses/stops.js farmacias/farmacias.json weather/aemet-weather.json
+          git commit -m "Actualizar datos oficiales de Achoapp"
           git push

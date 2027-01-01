@@ -459,13 +459,20 @@
         @media(max-width:600px){.acho-assistant-launcher{right:14px;bottom:14px}.acho-assistant-panel{right:10px;bottom:76px;width:calc(100vw - 20px);max-height:calc(100dvh - 92px)}.acho-assistant-messages{max-height:40vh}}
 
         /* Acceso a farmacias de guardia */
-        .pharmacy-guide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.25rem;padding:1.25rem 1.5rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
-        .pharmacy-guide-icon{width:3.25rem;height:3.25rem;display:grid;place-items:center;border-radius:1rem;background:var(--primary-light);font-size:1.75rem}
-        .pharmacy-guide h3{margin:0 0 .35rem;font-size:1.15rem;color:var(--text-main)}
-        .pharmacy-guide p{margin:0;color:var(--text-muted);line-height:1.5}
-        .pharmacy-guide .btn-main{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-        .pharmacy-source{display:block;margin-top:.7rem;color:var(--text-muted);font-size:.8rem}
-        @media(max-width:600px){.pharmacy-guide{grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:1rem}.pharmacy-guide .btn-main{grid-column:1/-1;width:100%}.pharmacy-guide h3{font-size:1.05rem}}
+        .pharmacy-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.4fr) auto;gap:.75rem;margin-bottom:1rem}
+        .pharmacy-tools input,.pharmacy-tools select{width:100%;min-height:48px;padding:.7rem .85rem;border:1px solid var(--border-color);border-radius:.7rem;background:var(--bg-surface);color:var(--text-main);font:inherit}
+        .pharmacy-tools label{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border:1px solid var(--border-color);border-radius:.7rem;color:var(--text-main);font-size:.84rem;white-space:nowrap}
+        .pharmacy-tools input[type=checkbox]{width:1rem;min-height:1rem;accent-color:var(--primary)}
+        .pharmacy-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem}
+        .pharmacy-card{padding:1rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.85rem;box-shadow:var(--shadow-sm)}
+        .pharmacy-card h3{margin:0 0 .4rem;color:var(--text-main);font-size:1rem}
+        .pharmacy-card p{margin:.25rem 0;color:var(--text-muted);font-size:.88rem;line-height:1.4}
+        .pharmacy-duty{display:inline-block;margin:.15rem 0 .4rem;padding:.22rem .5rem;border-radius:999px;background:#dcfce7;color:#166534;font-size:.75rem;font-weight:800}
+        .pharmacy-card a{display:inline-block;margin:.5rem .65rem 0 0;color:var(--primary);font-weight:700;font-size:.85rem;text-decoration:none}
+        .pharmacy-card a:hover{text-decoration:underline}
+        .pharmacy-status{margin:.75rem 0;color:var(--text-muted);font-size:.9rem}
+        .pharmacy-note{margin-top:1rem;padding:1rem;border:1px solid var(--border-color);border-radius:.85rem;color:var(--text-muted);font-size:.87rem;line-height:1.5}
+        @media(max-width:700px){.pharmacy-tools{grid-template-columns:1fr}.pharmacy-tools label{min-height:44px}}
     </style>
 <style>
 @media (max-width: 768px) {
@@ -490,9 +497,19 @@
   .acho-assistant-panel { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
         /* Tiempo oficial y teléfonos de emergencia */
-        .weather-panel{overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
-        .weather-frame{display:block;width:100%;height:460px;border:0;background:var(--bg-surface)}
-        .weather-attribution{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.85rem}
+        .weather-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:1rem;align-items:start}
+        .weather-copy{color:var(--text-muted);line-height:1.6}
+        .weather-panel{padding:1.1rem;overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
+        .weather-heading{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+        .weather-icon{font-size:2rem}
+        .weather-heading h3{margin:0;color:var(--text-main);font-size:1.05rem}
+        .weather-heading p{margin:.2rem 0 0;color:var(--text-muted);font-size:.8rem}
+        .weather-summary{margin:0 0 .8rem;color:var(--text-main);font-weight:700}
+        .weather-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+        .weather-stat{padding:.55rem .4rem;text-align:center;border-radius:.65rem;background:var(--bg-surface-alt,#f3f6f8)}
+        .weather-stat strong{display:block;color:var(--text-main);font-size:1rem}
+        .weather-stat span{display:block;margin-top:.2rem;color:var(--text-muted);font-size:.73rem}
+        .weather-attribution{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.78rem}
         .weather-attribution a,.emergency-card a{color:var(--primary);font-weight:700;text-decoration:none}
         .weather-attribution a:hover,.emergency-card a:hover{text-decoration:underline}
         .emergency-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;margin-bottom:1rem;border:1px solid #ef4444;background:color-mix(in srgb,#ef4444 8%,var(--bg-surface));border-radius:1rem}
@@ -522,7 +539,7 @@
         .utility-card>a,.utility-links a{color:var(--primary);font-weight:700;font-size:.86rem;text-decoration:none}
         .utility-card>a:hover,.utility-links a:hover{text-decoration:underline}
         .utility-links{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
-        @media(max-width:600px){.weather-frame{height:470px}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}}
+        @media(max-width:700px){.weather-layout{grid-template-columns:1fr}.weather-panel{max-width:none}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}}
         @media(max-width:700px){.traffic-frame{height:62vh;min-height:390px}.traffic-shortcuts{grid-template-columns:1fr}.utility-grid{grid-template-columns:1fr}.traffic-footer{align-items:flex-start;flex-direction:column}.traffic-footer .btn-main{width:100%;text-align:center}}
     </style></head>
 <body>
@@ -607,28 +624,28 @@
         <!-- FARMACIAS DE GUARDIA -->
         <section id="farmacias">
             <div class="section-header">
-                <h2 class="section-title">Farmacias de guardia en Murcia</h2>
-                <p class="section-desc">Consulta turnos y horarios vigentes en el buscador oficial del Colegio de Farmacéuticos.</p>
+                <h2 class="section-title">Farmacias y guardias en Murcia</h2>
+                <p class="section-desc">Consulta el horario de hoy y encuentra farmacias de guardia sin salir de Achoapp.</p>
             </div>
-            <div class="pharmacy-guide">
-                <div class="pharmacy-guide-icon" aria-hidden="true">💊</div>
-                <div>
-                    <h3>Buscador oficial de farmacias</h3>
-                    <p>Selecciona Murcia y, si lo necesitas, la pedanía o zona. El buscador también permite localizar farmacias cercanas si autorizas la ubicación.</p>
-                    <span class="pharmacy-source">Fuente: Colegio Oficial de Farmacéuticos de la Región de Murcia.</span>
-                </div>
-                <a class="btn-main" href="https://guardias.cofrm.com/" target="_blank" rel="noopener noreferrer">Consultar guardias</a>
+            <div class="pharmacy-tools">
+                <input id="pharmacySearch" type="search" placeholder="Buscar farmacia, calle o pedanía" aria-label="Buscar farmacia, calle o pedanía">
+                <select id="pharmacyMunicipality" aria-label="Filtrar por municipio"><option value="">Todos los municipios</option></select>
+                <label><input id="pharmacyDutyOnly" type="checkbox"> Solo de guardia</label>
             </div>
+            <p class="pharmacy-status" id="pharmacyStatus" aria-live="polite">Cargando directorio de farmacias…</p>
+            <div class="pharmacy-results" id="pharmacyResults"></div>
+            <p class="pharmacy-note">Fuente: servicio público del Colegio Oficial de Farmacéuticos de la Región de Murcia. Los datos se actualizan automáticamente varias veces al día; confirma por teléfono si vas a desplazarte.</p>
         </section>
         <!-- EL TIEMPO OFICIAL -->
         <section id="tiempo">
-            <div class="section-header">
-                <h2 class="section-title">El tiempo en Murcia</h2>
-                <p class="section-desc">Predicción oficial de AEMET para el municipio de Murcia.</p>
-            </div>
-            <div class="weather-panel">
-                <iframe class="weather-frame" src="https://www.aemet.es/es/eltiempo/widgets/municipios/murcia-id30030" title="Predicción meteorológica de AEMET para Murcia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                <div class="weather-attribution"><span>Predicción y datos: Agencia Estatal de Meteorología (AEMET).</span><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/murcia-id30030" target="_blank" rel="noopener noreferrer">Abrir predicción en AEMET ↗</a></div>
+            <div class="weather-layout">
+                <div><h2 class="section-title">El tiempo en Murcia</h2><p class="weather-copy">Resumen de la predicción oficial de AEMET en una tarjeta compacta, colocada a la derecha para dejar más espacio al resto de la página.</p></div>
+                <aside class="weather-panel" aria-live="polite">
+                    <div class="weather-heading"><span class="weather-icon" id="weatherIcon" aria-hidden="true">🌤️</span><div><h3>Murcia</h3><p id="weatherDate">Consultando AEMET…</p></div></div>
+                    <p class="weather-summary" id="weatherSummary">Cargando predicción…</p>
+                    <div class="weather-stats"><div class="weather-stat"><strong id="weatherMin">—</strong><span>Mínima</span></div><div class="weather-stat"><strong id="weatherMax">—</strong><span>Máxima</span></div><div class="weather-stat"><strong id="weatherRain">—</strong><span>Lluvia</span></div></div>
+                    <div class="weather-attribution"><span id="weatherUpdated">Fuente: AEMET</span><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/murcia-id30030" target="_blank" rel="noopener noreferrer">AEMET ↗</a></div>
+                </aside>
             </div>
         </section>
         <!-- ENLACES OFICIALES DE EMERGENCIA -->
@@ -849,6 +866,80 @@
     </section>
     <script src="./playas/playas-data.js"></script>
     <script>
+        async function loadAemetWeather() {
+            const date = document.getElementById('weatherDate');
+            const summary = document.getElementById('weatherSummary');
+            try {
+                const response = await fetch('./weather/aemet-weather.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('No hay datos publicados');
+                const payload = await response.json();
+                const forecast = payload.forecast;
+                if (!forecast) throw new Error('Aún no se ha descargado la predicción');
+                date.textContent = forecast.dateLabel || 'Predicción diaria';
+                summary.textContent = forecast.description || 'Predicción diaria de AEMET';
+                document.getElementById('weatherMin').textContent = forecast.min == null ? '—' : `${forecast.min}°`;
+                document.getElementById('weatherMax').textContent = forecast.max == null ? '—' : `${forecast.max}°`;
+                document.getElementById('weatherRain').textContent = forecast.rain == null ? '—' : `${forecast.rain}%`;
+                document.getElementById('weatherUpdated').textContent = payload.updatedAt ? `AEMET · ${new Date(payload.updatedAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}` : 'Fuente: AEMET';
+                const text = `${forecast.description || ''} ${forecast.symbol || ''}`.toLowerCase();
+                document.getElementById('weatherIcon').textContent = /torment|lluv|chubasc|nieve/.test(text) ? '🌧️' : /nube|cubierto/.test(text) ? '☁️' : /despej|soleado/.test(text) ? '☀️' : '🌤️';
+            } catch {
+                date.textContent = 'Predicción no disponible';
+                summary.textContent = 'Configura la clave de AEMET en GitHub para cargar la previsión oficial aquí.';
+            }
+        }
+
+        async function loadPharmacies() {
+            const search = document.getElementById('pharmacySearch');
+            const municipality = document.getElementById('pharmacyMunicipality');
+            const dutyOnly = document.getElementById('pharmacyDutyOnly');
+            const result = document.getElementById('pharmacyResults');
+            const status = document.getElementById('pharmacyStatus');
+            let pharmacies = [];
+            try {
+                const response = await fetch('./farmacias/farmacias.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('No se pudo cargar el directorio');
+                const data = await response.json();
+                pharmacies = data.items || [];
+                const municipalities = [...new Set(pharmacies.map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+                municipalities.forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; municipality.append(option); });
+                const nowParts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+                const nowMinutes = Number(nowParts.find(part => part.type === 'hour')?.value || 0) * 60 + Number(nowParts.find(part => part.type === 'minute')?.value || 0);
+                const isOnDutyNow = item => {
+                    if (item.guardiaHoy) return true;
+                    if (!item.guardiaAyer) return false;
+                    const end = item.horarioHoy.match(/\d{2}:\d{2}\s*[-–]\s*(\d{2}):(\d{2})/);
+                    return Boolean(end && nowMinutes < Number(end[1]) * 60 + Number(end[2]));
+                };
+                const render = () => {
+                    const query = search.value.trim().toLocaleLowerCase('es');
+                    const filtered = pharmacies.filter(item => (!dutyOnly.checked || isOnDutyNow(item)) && (!municipality.value || item.municipio === municipality.value) && (!query || `${item.nombre} ${item.direccion} ${item.municipio} ${item.pedania}`.toLocaleLowerCase('es').includes(query))).sort((a, b) => Number(isOnDutyNow(b)) - Number(isOnDutyNow(a)) || a.nombre.localeCompare(b.nombre, 'es'));
+                    const visible = filtered.slice(0, 60);
+                    result.replaceChildren(...visible.map(item => {
+                        const card = document.createElement('article'); card.className = 'pharmacy-card';
+                        const title = document.createElement('h3'); title.textContent = item.nombre || 'Farmacia'; card.append(title);
+                        if (isOnDutyNow(item)) { const duty = document.createElement('span'); duty.className = 'pharmacy-duty'; duty.textContent = 'De guardia ahora'; card.append(duty); }
+                        const address = document.createElement('p'); address.textContent = [item.direccion, item.pedania, item.municipio].filter(Boolean).join(' · '); card.append(address);
+                        if (item.horarioHoy && item.horarioHoy !== 'No schedule for today') { const hours = document.createElement('p'); hours.textContent = `Horario de hoy: ${item.horarioHoy}`; card.append(hours); }
+                        if (item.telefono) { const phone = document.createElement('a'); phone.href = `tel:${item.telefono.replace(/[^+\d]/g, '')}`; phone.textContent = `Llamar · ${item.telefono}`; card.append(phone); }
+                        if (item.direccion) { const map = document.createElement('a'); map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([item.direccion, item.pedania, item.municipio, 'Murcia'].filter(Boolean).join(', '))}`; map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = 'Cómo llegar ↗'; card.append(map); }
+                        return card;
+                    }));
+                    const dutyCount = pharmacies.filter(isOnDutyNow).length;
+                    status.textContent = filtered.length ? `${dutyCount} farmacias de guardia ahora · mostrando ${visible.length} de ${filtered.length}${filtered.length > visible.length ? ' (refina la búsqueda para ver más)' : ''}. Datos actualizados ${data.updatedAt ? new Date(data.updatedAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' }) : 'recientemente'}.` : 'No hay farmacias que coincidan con la búsqueda.';
+                };
+                search.addEventListener('input', render);
+                municipality.addEventListener('change', render);
+                dutyOnly.addEventListener('change', render);
+                render();
+            } catch {
+                status.textContent = 'El directorio todavía no se ha descargado. Ejecuta “Actualizar datos” en GitHub Actions.';
+            }
+        }
+        loadAemetWeather();
+        loadPharmacies();
+    </script>
+    <script>
         const assistantPanel = document.getElementById('achoAssistantPanel');
         const assistantLauncher = document.getElementById('achoAssistantLauncher');
         const assistantMessages = document.getElementById('achoAssistantMessages');
@@ -864,7 +955,7 @@
         function assistantGas() { assistantBubble('Gasolineras', 'user'); assistantFinish('Abro el radar con estaciones y precios de combustible.', 'Ver gasolineras', 'https://laverdaderahistoria.github.io/Gasolineras/'); }
         function assistantBeaches() { assistantBubble('Playas', 'user'); assistantBubble('¿Qué municipio quieres consultar?'); assistantClearActions(); assistantChoice('Todas las playas', () => assistantFinish('Aquí tienes el mapa y el listado completo.', 'Ver playas', './playas/')); const municipalities = [...new Set((window.PLAYAS_DATA?.items || []).map(item => item.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')); for (const municipality of municipalities) assistantChoice(municipality, () => assistantFinish('Abro las playas de ' + municipality + '.', 'Ver playas de ' + municipality, './playas/?municipio=' + encodeURIComponent(municipality))); }
         function assistantBuses() { assistantBubble('Autobuses', 'user'); assistantBubble('¿Qué servicio quieres consultar?'); assistantClearActions(); assistantChoice('TMP · Murcia y pedanías', () => assistantFinish('Consulta paradas y horarios de TMP aquí.', 'Consultar TMP', './autobuses/?panel=tmp')); assistantChoice('Movibus · interurbano', () => assistantFinish('Consulta los servicios de Movibus aquí.', 'Consultar Movibus', './autobuses/?panel=movibus')); }
-        function assistantPharmacies() { assistantBubble('Farmacias de guardia', 'user'); assistantFinish('La guardia y el horario cambian según el día. Consulta el buscador oficial del Colegio.', 'Consultar guardias en Murcia', '#farmacias'); }
+        function assistantPharmacies() { assistantBubble('Farmacias de guardia', 'user'); assistantFinish('Busca farmacias por municipio, pedanía o nombre dentro de Achoapp. Para confirmar el turno de guardia de hoy, revisa la fuente oficial.', 'Ver farmacias en Achoapp', '#farmacias'); }
         function setAssistantOpen(open) { assistantPanel.hidden = !open; assistantLauncher.setAttribute('aria-expanded', String(open)); assistantLauncher.textContent = open ? '✕ Cerrar' : '✦ ¿Te ayudo?'; if (open && !assistantMessages.children.length) assistantStart(); if (open) assistantActions.querySelector('button')?.focus(); }
         assistantLauncher.addEventListener('click', () => setAssistantOpen(assistantPanel.hidden));
         document.getElementById('achoAssistantClose').addEventListener('click', () => setAssistantOpen(false));
