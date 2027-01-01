@@ -489,7 +489,24 @@
   .acho-assistant-launcher { bottom: calc(14px + env(safe-area-inset-bottom)); }
   .acho-assistant-panel { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
-</style></head>
+        /* Tiempo oficial y teléfonos de emergencia */
+        .weather-panel{overflow:hidden;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:1rem;box-shadow:var(--shadow-sm)}
+        .weather-frame{display:block;width:100%;height:460px;border:0;background:var(--bg-surface)}
+        .weather-attribution{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:.85rem}
+        .weather-attribution a,.emergency-card a{color:var(--primary);font-weight:700;text-decoration:none}
+        .weather-attribution a:hover,.emergency-card a:hover{text-decoration:underline}
+        .emergency-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;margin-bottom:1rem;border:1px solid #ef4444;background:color-mix(in srgb,#ef4444 8%,var(--bg-surface));border-radius:1rem}
+        .emergency-banner strong{display:block;color:var(--text-main);font-size:1.08rem}
+        .emergency-banner span{color:var(--text-muted);font-size:.9rem}
+        .emergency-banner a{flex:0 0 auto;padding:.7rem 1.2rem;background:#dc2626;color:white;border-radius:.7rem;font-weight:800;text-decoration:none}
+        .emergency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem}
+        .emergency-card{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;padding:1rem 1.1rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:.9rem;box-shadow:var(--shadow-sm)}
+        .emergency-card h3{margin:0;color:var(--text-main);font-size:1rem}
+        .emergency-card p{margin:0;color:var(--text-muted);font-size:.85rem;line-height:1.45}
+        .emergency-card .emergency-phone{font-size:1.25rem;letter-spacing:.02em}
+        .emergency-note{margin:.85rem 0 0;color:var(--text-muted);font-size:.82rem;line-height:1.45}
+        @media(max-width:600px){.weather-frame{height:470px}.emergency-banner{align-items:flex-start;flex-direction:column}.emergency-banner a{width:100%;text-align:center}}
+    </style></head>
 <body>
 
     <header>
@@ -509,6 +526,8 @@
                 <ul>
                     <li><a href="#servicios" class="nav-link">Servicios</a></li>
                     <li><a href="#farmacias" class="nav-link">Farmacias</a></li>
+                    <li><a href="#tiempo" class="nav-link">Tiempo</a></li>
+                    <li><a href="#emergencias" class="nav-link">Emergencias</a></li>
                     <li><a href="#gastronomia" class="nav-link">Gastronomía</a></li>
                     <li><a href="#fiestas" class="nav-link">Fiestas</a></li>
                     <li><a href="#naturaleza" class="nav-link">Naturaleza</a></li>
@@ -574,6 +593,33 @@
                 </div>
                 <a class="btn-main" href="https://guardias.cofrm.com/" target="_blank" rel="noopener noreferrer">Consultar guardias</a>
             </div>
+        </section>
+        <!-- EL TIEMPO OFICIAL -->
+        <section id="tiempo">
+            <div class="section-header">
+                <h2 class="section-title">El tiempo en Murcia</h2>
+                <p class="section-desc">Predicción oficial de AEMET para el municipio de Murcia.</p>
+            </div>
+            <div class="weather-panel">
+                <iframe class="weather-frame" src="https://www.aemet.es/es/eltiempo/widgets/municipios/murcia-id30030" title="Predicción meteorológica de AEMET para Murcia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="weather-attribution"><span>Predicción y datos: Agencia Estatal de Meteorología (AEMET).</span><a href="https://www.aemet.es/es/eltiempo/prediccion/municipios/murcia-id30030" target="_blank" rel="noopener noreferrer">Abrir predicción en AEMET ↗</a></div>
+            </div>
+        </section>
+        <!-- ENLACES OFICIALES DE EMERGENCIA -->
+        <section id="emergencias">
+            <div class="section-header">
+                <h2 class="section-title">Emergencias y seguridad</h2>
+                <p class="section-desc">Teléfonos directos y páginas oficiales de los servicios que atienden Murcia.</p>
+            </div>
+            <div class="emergency-banner"><div><strong>Emergencia inmediata en la Región de Murcia</strong><span>El 112 coordina la atención urgente.</span></div><a href="tel:112" aria-label="Llamar al 112">Llamar al 112</a></div>
+            <div class="emergency-grid">
+                <article class="emergency-card"><h3>🚒 Bomberos de Murcia</h3><a class="emergency-phone" href="tel:080">080</a><p>Servicio municipal de extinción y salvamento. Para el término municipal de Murcia.</p><a href="https://www.bomberosmurcia.org/" target="_blank" rel="noopener noreferrer">Web oficial de Bomberos ↗</a></article>
+                <article class="emergency-card"><h3>👮 Policía Local de Murcia</h3><a class="emergency-phone" href="tel:092">092</a><p>Atención urgente de Policía Local en el municipio de Murcia.</p><a href="https://policia.murcia.es/telefonoemergencias" target="_blank" rel="noopener noreferrer">Emergencias · Policía Murcia ↗</a></article>
+                <article class="emergency-card"><h3>🚔 Policía Nacional</h3><a class="emergency-phone" href="tel:091">091</a><p>Emergencias y seguridad ciudadana.</p><a href="https://www.policia.es/" target="_blank" rel="noopener noreferrer">Web oficial de Policía Nacional ↗</a></article>
+                <article class="emergency-card"><h3>🛡️ Guardia Civil</h3><a class="emergency-phone" href="tel:062">062</a><p>Atención directa permanente de Guardia Civil.</p><a href="https://web.guardiacivil.es/es/colaboracion/atencionciudadano_1/" target="_blank" rel="noopener noreferrer">Contacto oficial Guardia Civil ↗</a></article>
+                <article class="emergency-card"><h3>🆘 Emergencias Región de Murcia</h3><a class="emergency-phone" href="tel:112">112</a><p>Centro coordinador regional y recursos de Protección Civil.</p><a href="https://www.112rmurcia.es/" target="_blank" rel="noopener noreferrer">Portal oficial 112 Región de Murcia ↗</a></article>
+            </div>
+            <p class="emergency-note">Llama al 112 ante una emergencia urgente. El 080 y el 092 corresponden a servicios municipales de Murcia.</p>
         </section>
         <!-- FIESTAS REGIONALES -->
         <section id="fiestas">
