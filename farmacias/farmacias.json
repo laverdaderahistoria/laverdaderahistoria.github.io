@@ -1,6 +1,6 @@
 {
   "source": "https://guardias.cofrm.com/api/pharmacies",
-  "updatedAt": "2027-01-01T21:05:03.817Z",
+  "updatedAt": "2027-01-02T02:09:56.228Z",
   "items": [
     {
       "id": 31,
@@ -190,9 +190,9 @@
       "municipio": "Murcia",
       "pedania": "BENIAJAN",
       "telefono": "968821679",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 418,
@@ -370,9 +370,9 @@
       "municipio": "Santomera",
       "pedania": "SANTOMERA",
       "telefono": "968865244",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 43,
@@ -574,9 +574,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968211849",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 13,
@@ -610,9 +610,9 @@
       "municipio": "Alcantarilla",
       "pedania": "ALCANTARILLA",
       "telefono": "968802950",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 46,
@@ -622,8 +622,8 @@
       "municipio": "Alcantarilla",
       "pedania": "ALCANTARILLA",
       "telefono": "968800197",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -658,9 +658,9 @@
       "municipio": "Aguilas",
       "pedania": "AGUILAS",
       "telefono": "968413150",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 50,
@@ -718,8 +718,8 @@
       "municipio": "Abaran",
       "pedania": "ABARAN",
       "telefono": "968450686",
-      "horarioHoy": "00:00 - 23:59",
-      "guardiaHoy": true,
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
       "guardiaAyer": true
     },
     {
@@ -778,9 +778,9 @@
       "municipio": "Archena",
       "pedania": "ARCHENA",
       "telefono": "968670045",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 61,
@@ -790,9 +790,9 @@
       "municipio": "Bullas",
       "pedania": "BULLAS",
       "telefono": "968652284",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 62,
@@ -814,9 +814,9 @@
       "municipio": "Blanca",
       "pedania": "BLANCA",
       "telefono": "968778023",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 64,
@@ -1066,9 +1066,9 @@
       "municipio": "Unión (La)",
       "pedania": "UNION,LA",
       "telefono": "968560005",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 85,
@@ -1114,9 +1114,9 @@
       "municipio": "Cieza",
       "pedania": "CIEZA",
       "telefono": "968760738",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 89,
@@ -1126,8 +1126,8 @@
       "municipio": "Caravaca de la Cruz",
       "pedania": "CARAVACA DE LA CRUZ",
       "telefono": "968708412",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -1150,9 +1150,9 @@
       "municipio": "Caravaca de la Cruz",
       "pedania": "CARAVACA DE LA CRUZ",
       "telefono": "968708459",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 92,
@@ -1186,9 +1186,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968293522",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 95,
@@ -1198,9 +1198,9 @@
       "municipio": "Calasparra",
       "pedania": "CALASPARRA",
       "telefono": "968720356,968723042",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 96,
@@ -1210,8 +1210,8 @@
       "municipio": "Cehegin",
       "pedania": "CEHEGIN",
       "telefono": "968740519",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -1234,9 +1234,9 @@
       "municipio": "Cehegin",
       "pedania": "CEHEGIN",
       "telefono": "968742834",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 99,
@@ -1258,8 +1258,8 @@
       "municipio": "Fuente Alamo",
       "pedania": "FUENTE ALAMO",
       "telefono": "968597003",
-      "horarioHoy": "00:00 - 23:59",
-      "guardiaHoy": true,
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
       "guardiaAyer": true
     },
     {
@@ -1294,9 +1294,9 @@
       "municipio": "Jumilla",
       "pedania": "JUMILLA",
       "telefono": "968780165",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 104,
@@ -1306,8 +1306,8 @@
       "municipio": "Jumilla",
       "pedania": "JUMILLA",
       "telefono": "968780005",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -1498,9 +1498,9 @@
       "municipio": "Mula",
       "pedania": "MULA",
       "telefono": "968660390",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 121,
@@ -1534,9 +1534,9 @@
       "municipio": "Molina de Segura",
       "pedania": "MOLINA DE SEGURA",
       "telefono": "968610945",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 124,
@@ -1666,9 +1666,9 @@
       "municipio": "Totana",
       "pedania": "TOTANA",
       "telefono": "968424732,968421048",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 135,
@@ -1858,9 +1858,9 @@
       "municipio": "Unión (La)",
       "pedania": "UNION,LA",
       "telefono": "968560408",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 153,
@@ -1954,9 +1954,9 @@
       "municipio": "Cieza",
       "pedania": "CIEZA",
       "telefono": "968760306",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 160,
@@ -2074,9 +2074,9 @@
       "municipio": "Torres de Cotillas (Las)",
       "pedania": "TORRES DE COTILLAS,LAS",
       "telefono": "968627694",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 171,
@@ -2086,8 +2086,8 @@
       "municipio": "Torre Pacheco",
       "pedania": "TORRE PACHECO",
       "telefono": "968577768",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -2146,9 +2146,9 @@
       "municipio": "Blanca",
       "pedania": "BLANCA",
       "telefono": "968778348",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 177,
@@ -2182,9 +2182,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968280280",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 182,
@@ -2278,9 +2278,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968295301",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 188,
@@ -2314,9 +2314,9 @@
       "municipio": "Lorca",
       "pedania": "PACA,LA-LORCA",
       "telefono": "968491017",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 191,
@@ -2662,8 +2662,8 @@
       "municipio": "Fuente Alamo",
       "pedania": "FUENTE ALAMO",
       "telefono": "968597181",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -2686,9 +2686,9 @@
       "municipio": "Torre Pacheco",
       "pedania": "TORRE PACHECO",
       "telefono": "968577106",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 222,
@@ -2746,9 +2746,9 @@
       "municipio": "Lorca",
       "pedania": "LORCA",
       "telefono": "968467164",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 228,
@@ -3094,9 +3094,9 @@
       "municipio": "Torres de Cotillas (Las)",
       "pedania": "TORRES DE COTILLAS,LAS",
       "telefono": "968626064",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 256,
@@ -3118,9 +3118,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968218699",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 259,
@@ -3322,8 +3322,8 @@
       "municipio": "Cieza",
       "pedania": "CIEZA",
       "telefono": "968760363",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -3418,9 +3418,9 @@
       "municipio": "Calasparra",
       "pedania": "CALASPARRA",
       "telefono": "968745151",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 284,
@@ -3598,9 +3598,9 @@
       "municipio": "Murcia",
       "pedania": "LOBOSILLO",
       "telefono": "968878066",
-      "horarioHoy": "00:00 - 09:30",
-      "guardiaHoy": false,
-      "guardiaAyer": true
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
+      "guardiaAyer": false
     },
     {
       "id": 300,
@@ -3718,8 +3718,8 @@
       "municipio": "Abaran",
       "pedania": "ABARAN",
       "telefono": "968770478",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -3730,9 +3730,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968295925",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 311,
@@ -3766,9 +3766,9 @@
       "municipio": "San Pedro del Pinatar",
       "pedania": "LO PAGAN",
       "telefono": "968180893,968179027",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 314,
@@ -3814,9 +3814,9 @@
       "municipio": "Lorca",
       "pedania": "ZARCILLA DE RAMOS- LORCA",
       "telefono": "968499738,611535977",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 318,
@@ -4114,7 +4114,7 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968259102",
-      "horarioHoy": "No schedule for today",
+      "horarioHoy": "00:00 - 00:00",
       "guardiaHoy": false,
       "guardiaAyer": false
     },
@@ -4174,9 +4174,9 @@
       "municipio": "Murcia",
       "pedania": "BENIAJAN",
       "telefono": "968820736",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 349,
@@ -4306,9 +4306,9 @@
       "municipio": "Caravaca de la Cruz",
       "pedania": "BARRANDA",
       "telefono": "968725015",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 360,
@@ -4318,8 +4318,8 @@
       "municipio": "Cartagena",
       "pedania": "LA MANGA DEL MAR MENOR",
       "telefono": "968563428",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -4414,9 +4414,9 @@
       "municipio": "Cehegin",
       "pedania": "CEHEGIN",
       "telefono": "968740042,968741611",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 346,
@@ -4474,9 +4474,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968134219",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 374,
@@ -4666,9 +4666,9 @@
       "municipio": "Murcia",
       "pedania": "MURCIA",
       "telefono": "968257209",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 392,
@@ -5026,9 +5026,9 @@
       "municipio": "Caravaca de la Cruz",
       "pedania": "LA ALMUDEMA- CARAVACA DE LA CRUZ",
       "telefono": "968704204",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 422,
@@ -5050,8 +5050,8 @@
       "municipio": "Alcazares (Los)",
       "pedania": "ALCAZARES,LOS",
       "telefono": "968574376",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -5062,9 +5062,9 @@
       "municipio": "Torre Pacheco",
       "pedania": "TORRE PACHECO",
       "telefono": "968578851",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 425,
@@ -5074,8 +5074,8 @@
       "municipio": "Aguilas",
       "pedania": "AGUILAS",
       "telefono": "968413204",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -5098,9 +5098,9 @@
       "municipio": "Alcantarilla",
       "pedania": "ALCANTARILLA",
       "telefono": "968801529",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 428,
@@ -5146,8 +5146,8 @@
       "municipio": "Santomera",
       "pedania": "SANTOMERA",
       "telefono": "968861935",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -5278,9 +5278,9 @@
       "municipio": "Archena",
       "pedania": "ARCHENA",
       "telefono": "968671857",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 444,
@@ -5398,8 +5398,8 @@
       "municipio": "Alcazares (Los)",
       "pedania": "LOS NAREJOS (LOS ALCAZARES)",
       "telefono": "968171163",
-      "horarioHoy": "00:00 - 23:59",
-      "guardiaHoy": true,
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
       "guardiaAyer": true
     },
     {
@@ -5422,9 +5422,9 @@
       "municipio": "Molina de Segura",
       "pedania": "MOLINA DE SEGURA",
       "telefono": "968613012",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 455,
@@ -5446,9 +5446,9 @@
       "municipio": "Puerto Lumbreras",
       "pedania": "PUERTO LUMBRERAS",
       "telefono": "968483323",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 457,
@@ -5686,8 +5686,8 @@
       "municipio": "Totana",
       "pedania": "TOTANA",
       "telefono": "968423850",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -5722,9 +5722,9 @@
       "municipio": "Cartagena",
       "pedania": "CABO DE PALOS",
       "telefono": "968563472",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 479,
@@ -5758,9 +5758,9 @@
       "municipio": "Bullas",
       "pedania": "BULLAS",
       "telefono": "968654056",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 482,
@@ -5818,9 +5818,9 @@
       "municipio": "Mula",
       "pedania": "MULA",
       "telefono": "968661911",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 487,
@@ -5842,9 +5842,9 @@
       "municipio": "Totana",
       "pedania": "TOTANA",
       "telefono": "968421811",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 489,
@@ -5854,8 +5854,8 @@
       "municipio": "Torres de Cotillas (Las)",
       "pedania": "TORRES DE COTILLAS,LAS",
       "telefono": "968626893",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -5914,9 +5914,9 @@
       "municipio": "Cartagena",
       "pedania": "PLAYA HONDA (CARTAGENA)",
       "telefono": "968145147",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 496,
@@ -6058,9 +6058,9 @@
       "municipio": "Aguilas",
       "pedania": "AGUILAS",
       "telefono": "968448611",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 507,
@@ -6130,8 +6130,8 @@
       "municipio": "Mula",
       "pedania": "MULA",
       "telefono": "968662346",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -6178,9 +6178,9 @@
       "municipio": "Mazarrón",
       "pedania": "PUERTO DE MAZARRON",
       "telefono": "968153232",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 517,
@@ -6250,8 +6250,8 @@
       "municipio": "Molina de Segura",
       "pedania": "MOLINA DE SEGURA",
       "telefono": "968611340",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -6274,9 +6274,9 @@
       "municipio": "Mazarrón",
       "pedania": "MAZARRON",
       "telefono": "968590610",
-      "horarioHoy": "09:30 - 23:59",
+      "horarioHoy": "00:00 - 23:59",
       "guardiaHoy": true,
-      "guardiaAyer": false
+      "guardiaAyer": true
     },
     {
       "id": 525,
@@ -6442,9 +6442,9 @@
       "municipio": "Yecla",
       "pedania": "YECLA",
       "telefono": "968753157",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 540,
@@ -6478,9 +6478,9 @@
       "municipio": "Yecla",
       "pedania": "YECLA",
       "telefono": "968791713",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 543,
@@ -6538,8 +6538,8 @@
       "municipio": "Yecla",
       "pedania": "YECLA",
       "telefono": "968797190",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -6682,9 +6682,9 @@
       "municipio": "Murcia",
       "pedania": "MARTINEZ DEL PUERTO, LOS",
       "telefono": "968383277",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 570,
@@ -6718,8 +6718,8 @@
       "municipio": "Murcia",
       "pedania": "PUENTE TOCINOS",
       "telefono": "868789998",
-      "horarioHoy": "No schedule for today",
-      "guardiaHoy": false,
+      "horarioHoy": "09:30 - 23:59",
+      "guardiaHoy": true,
       "guardiaAyer": false
     },
     {
@@ -6802,9 +6802,9 @@
       "municipio": "Santomera",
       "pedania": "SANTOMERA",
       "telefono": "968862154",
-      "horarioHoy": "09:30 - 23:59",
-      "guardiaHoy": true,
-      "guardiaAyer": false
+      "horarioHoy": "00:00 - 09:30",
+      "guardiaHoy": false,
+      "guardiaAyer": true
     },
     {
       "id": 563,
@@ -6898,9 +6898,9 @@
       "municipio": "Jumilla",
       "pedania": "JUMILLA",
       "telefono": "968921992",
-      "horarioHoy": "00:00 - 09:30",
+      "horarioHoy": "No schedule for today",
       "guardiaHoy": false,
-      "guardiaAyer": true
+      "guardiaAyer": false
     },
     {
       "id": 580,
